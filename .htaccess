@@ -1,0 +1,20 @@
+# Seguridad básica (Apache)
+Options -Indexes
+ServerSignature Off
+DirectoryIndex index.html
+
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+
+# Bloquear archivos ocultos y de respaldo
+<FilesMatch "^\.(?!well-known)|\.(bak|old|log|sql|zip)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+</IfModule>
